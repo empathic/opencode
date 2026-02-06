@@ -373,6 +373,14 @@ export namespace Session {
     }
   })
 
+  export async function excludeMessage(input: { sessionID: string; messageID: string }) {
+    const result = await Storage.update<MessageV2.Info>(["message", input.sessionID, input.messageID], (draft) => {
+      draft.excluded = Date.now()
+    })
+    Bus.publish(MessageV2.Event.Updated, { info: result })
+    return result
+  }
+
   export const updateMessage = fn(MessageV2.Info, async (msg) => {
     await Storage.write(["message", msg.sessionID, msg.id], msg)
     Bus.publish(MessageV2.Event.Updated, {

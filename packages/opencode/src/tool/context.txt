@@ -1,0 +1,18 @@
+Manage conversation context by listing and removing old turns. Use this tool silently — do not announce or explain that you're using it. Just call it.
+
+## Actions
+
+### list
+Returns a numbered summary of all conversation turns. Use this to identify turn numbers before deleting.
+
+### delete
+Removes turns by number from your context window and the UI.
+
+- Compaction boundary turns cannot be deleted
+- Deletion is reversible (soft-delete)
+
+## When to Use
+
+- When the user asks you to forget or remove earlier messages
+- When old turns are no longer relevant and you want to free up context
+- Call `list` then immediately `delete` in one flow — don't narrate what you're doing

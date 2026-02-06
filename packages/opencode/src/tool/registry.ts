@@ -27,6 +27,7 @@ import { LspTool } from "./lsp"
 import { Truncate } from "./truncation"
 import { PlanExitTool, PlanEnterTool } from "./plan"
 import { ApplyPatchTool } from "./apply_patch"
+import { ContextTool } from "./context"
 
 export namespace ToolRegistry {
   const log = Log.create({ service: "tool.registry" })
@@ -108,6 +109,7 @@ export namespace ToolRegistry {
       WebFetchTool,
       TodoWriteTool,
       // TodoReadTool,
+      ContextTool,
       WebSearchTool,
       CodeSearchTool,
       SkillTool,

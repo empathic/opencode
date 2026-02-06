@@ -1046,6 +1046,15 @@ export function Session() {
                     <Match when={revert()?.messageID && message.id >= revert()!.messageID}>
                       <></>
                     </Match>
+                    <Match
+                      when={
+                        message.excluded ||
+                        (message.role === "assistant" &&
+                          messages().find((m) => m.id === (message as AssistantMessage).parentID)?.excluded)
+                      }
+                    >
+                      <></>
+                    </Match>
                     <Match when={message.role === "user"}>
                       <UserMessage
                         index={index()}

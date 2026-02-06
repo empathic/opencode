@@ -690,9 +690,10 @@ export default function Page() {
   )
   const visibleUserMessages = createMemo(
     () => {
+      let msgs = userMessages()
       const revert = revertMessageID()
-      if (!revert) return userMessages()
-      return userMessages().filter((m) => m.id < revert)
+      if (revert) msgs = msgs.filter((m) => m.id < revert)
+      return msgs.filter((m) => !m.excluded)
     },
     emptyUserMessages,
     {

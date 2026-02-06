@@ -302,6 +302,7 @@ export namespace MessageV2 {
   const Base = z.object({
     id: z.string(),
     sessionID: z.string(),
+    excluded: z.number().optional(),
   })
 
   export const User = Base.extend({
@@ -492,7 +493,10 @@ export namespace MessageV2 {
       return { type: "json", value: output as never }
     }
 
+    const excluded = new Set(input.filter((m) => m.info.excluded).map((m) => m.info.id))
     for (const msg of input) {
+      if (excluded.has(msg.info.id)) continue
+      if (msg.info.role === "assistant" && excluded.has(msg.info.parentID)) continue
       if (msg.parts.length === 0) continue
 
       if (msg.info.role === "user") {
